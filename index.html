@@ -1,0 +1,3518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cladius Health Insurance Plan</title>
+  <meta name="description" content="An AI-native health insurance plan — healthcare at the speed of intelligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #0d1b2e;
+      --navy-mid:    #162540;
+      --navy-light:  #1e3554;
+      --teal:        #0da8a8;
+      --teal-bright: #12cccc;
+      --teal-pale:   #d6f5f5;
+      --orange:      #d97757;
+      --orange-light:#e8956d;
+      --cream:       #f8f7f3;
+      --white:       #ffffff;
+      --gray-100:    #f0eeeb;
+      --gray-200:    #dedbd5;
+      --gray-400:    #9c9990;
+      --gray-600:    #6b6863;
+      --text:        #1a1815;
+      --text-muted:  #6b6863;
+      --green:       #1db87e;
+      --red:         #e05252;
+      --font-body:   'Inter', -apple-system, sans-serif;
+      --font-display:'Playfair Display', Georgia, serif;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-body);
+      background: var(--navy);
+      color: var(--text);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #root { height: 100vh; }
+
+    /* ── SECTION SHELL ── */
+    .section {
+      width: 100%; height: 100vh;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+
+    .section--dark {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .section--light {
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    /* ── SIDE NAV ── */
+    .side-nav {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .side-nav-item {
+      position: relative;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      background: rgba(0,0,0,0.35);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.04em;
+      transition: all 0.18s;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .side-nav-item:hover {
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.85);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .side-nav-item.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: white;
+      box-shadow: 0 0 12px rgba(13,168,168,0.45);
+    }
+
+    .side-nav-item::before {
+      content: attr(data-label);
+      position: absolute;
+      right: calc(100% + 10px);
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(10,22,40,0.94);
+      color: rgba(255,255,255,0.88);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.1);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+
+    .side-nav-item:hover::before { opacity: 1; }
+
+    .side-nav-sep {
+      width: 1px; height: 10px;
+      background: rgba(255,255,255,0.1);
+      margin: 2px 0;
+    }
+
+    /* prev/next arrows inside side nav */
+    .side-nav-arrow {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(0,0,0,0.25);
+      color: rgba(255,255,255,0.4);
+      font-size: 12px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+      backdrop-filter: blur(8px);
+    }
+    .side-nav-arrow:hover:not(:disabled) { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+    .side-nav-arrow:disabled { opacity: 0.2; cursor: default; }
+
+    /* ── HERO ── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 40px 100px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 10vw, 120px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .hero-wordmark span {
+      color: var(--teal);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(14px, 2vw, 20px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      max-width: 520px;
+      line-height: 1.5;
+      margin-bottom: 36px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 40px;
+      background: rgba(255,255,255,0.04);
+      margin-bottom: 48px;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .hero-badge-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      font-weight: 400;
+    }
+
+    .hero-badge-text strong {
+      color: rgba(255,255,255,0.9);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 36px;
+      background: var(--teal);
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary:hover {
+      background: var(--teal-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--orange);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--orange-light);
+    }
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .hero-modules {
+      display: flex;
+      gap: 24px;
+      margin-top: 56px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-module-chip {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.3);
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .hero-module-chip span {
+      color: var(--teal);
+      margin-right: 6px;
+    }
+
+    /* ── MODULE SECTIONS ── */
+    .module-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 36px 68px 32px 60px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .module-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .module-number {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .module-title {
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .section--dark .module-title { color: var(--white); }
+    .section--light .module-title { color: var(--text); }
+
+    .module-problem {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 480px;
+      line-height: 1.55;
+    }
+
+    .section--dark .module-problem { color: rgba(255,255,255,0.45); }
+
+    /* ── DEMO AREA ── */
+    .demo-area {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      min-height: 0;
+    }
+
+    .demo-panel {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section--light .demo-panel {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .demo-panel-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+
+    /* ── FORM ELEMENTS ── */
+    .form-field {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .form-value {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .section--dark .form-label { color: rgba(255,255,255,0.4); }
+    .section--dark .form-value { color: rgba(255,255,255,0.85); }
+
+    /* ── OUTPUT AREA ── */
+    .output-area {
+      flex: 1;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-wrap;
+      font-family: 'Menlo', 'Monaco', monospace;
+    }
+
+    .section--dark .output-area { color: rgba(255,255,255,0.85); }
+
+    .output-placeholder {
+      color: var(--gray-400);
+      font-style: italic;
+      font-family: var(--font-body);
+      font-size: 13px;
+    }
+
+    .output-cursor {
+      display: inline-block;
+      width: 2px; height: 14px;
+      background: var(--teal);
+      vertical-align: text-bottom;
+      animation: blink 0.8s steps(1) infinite;
+      margin-left: 1px;
+    }
+
+    @keyframes blink { 0%,50% { opacity: 1; } 51%,100% { opacity: 0; } }
+
+    .processing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .processing-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: pulse-dot 1s ease-in-out infinite;
+    }
+
+    .processing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .processing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      display: flex;
+      gap: 0;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      margin-top: 20px;
+      padding-top: 18px;
+    }
+
+    .section--dark .stat-bar { border-top-color: rgba(255,255,255,0.08); }
+
+    .stat-item {
+      flex: 1;
+      padding: 0 20px;
+      border-right: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .section--dark .stat-item { border-right-color: rgba(255,255,255,0.08); }
+    .stat-item:first-child { padding-left: 0; }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .section--dark .stat-label { color: rgba(255,255,255,0.4); }
+
+    .stat-comparison {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .stat-before {
+      color: var(--gray-400);
+      text-decoration: line-through;
+      font-size: 12px;
+    }
+
+    .stat-arrow {
+      color: var(--teal);
+      font-size: 10px;
+    }
+
+    .stat-after {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* ── CHAT INTERFACE (Module 4) ── */
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px 12px 0 0;
+      border-bottom: none;
+    }
+
+    .chat-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), #0d7a7a);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .chat-name { font-weight: 600; font-size: 14px; color: white; }
+    .chat-status { font-size: 11px; color: var(--green); font-weight: 500; }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+      min-height: 0;
+    }
+
+    .chat-msg {
+      display: flex;
+      gap: 10px;
+      max-width: 80%;
+    }
+
+    .chat-msg--user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .chat-msg-avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.6);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .chat-msg--user .chat-msg-avatar {
+      background: rgba(13,168,168,0.2);
+      color: var(--teal);
+    }
+
+    .chat-bubble {
+      padding: 11px 16px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .chat-msg--assistant .chat-bubble {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.9);
+      border-radius: 4px 16px 16px 16px;
+    }
+
+    .chat-msg--user .chat-bubble {
+      background: var(--teal);
+      color: white;
+      border-radius: 16px 4px 16px 16px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 10px;
+      padding: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 0 0 12px 12px;
+      border-top: none;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: white;
+      font-size: 13px;
+      font-family: var(--font-body);
+      outline: none;
+    }
+
+    .chat-input::placeholder { color: rgba(255,255,255,0.3); }
+    .chat-input:focus { border-color: var(--teal); }
+
+    .chat-send {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      background: var(--teal);
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+    }
+    .chat-send:hover { background: var(--teal-bright); }
+    .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .chat-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chat-suggestion {
+      font-size: 12px;
+      padding: 6px 14px;
+      border: 1px solid rgba(13,168,168,0.4);
+      border-radius: 20px;
+      background: rgba(13,168,168,0.08);
+      color: rgba(255,255,255,0.75);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: var(--font-body);
+    }
+    .chat-suggestion:hover {
+      background: rgba(13,168,168,0.2);
+      color: white;
+    }
+
+    /* ── MEMBER SECTION LAYOUT ── */
+    .member-layout {
+      flex: 1;
+      display: flex;
+      gap: 24px;
+      min-height: 0;
+    }
+
+    .member-sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .member-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .member-card-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .member-field {
+      margin-bottom: 10px;
+    }
+
+    .member-field-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.4);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .member-field-value {
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 6px;
+    }
+
+    .progress-bar-bg {
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 2px;
+    }
+
+    .progress-bar-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 3px;
+    }
+
+    /* ── CLAIMS SECTION ── */
+    .claims-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .claim-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .claim-field:last-child { border-bottom: none; }
+
+    .claim-field-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .claim-field-value {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+      text-align: right;
+      max-width: 60%;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge--green {
+      background: rgba(29,184,126,0.12);
+      color: var(--green);
+    }
+
+    .badge--teal {
+      background: rgba(13,168,168,0.1);
+      color: var(--teal);
+    }
+
+    .badge--orange {
+      background: rgba(217,119,87,0.12);
+      color: var(--orange);
+    }
+
+    /* ── PRODUCT DESIGN (Module 2) ── */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .plan-card {
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 20px;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s, transform 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan-card.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .plan-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .plan-card--essential::before { background: var(--gray-400); }
+    .plan-card--premier::before { background: var(--teal); }
+    .plan-card--executive::before { background: var(--orange); }
+
+    .plan-card--premier {
+      border-color: var(--teal);
+      box-shadow: 0 4px 20px rgba(13,168,168,0.1);
+    }
+
+    .plan-recommended {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .plan-name {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .plan-tagline {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .plan-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .plan-price-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .plan-features {
+      list-style: none;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .plan-feature {
+      font-size: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.35;
+    }
+
+    .plan-feature::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .plan-enrollment {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gray-100);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .plan-enrollment strong {
+      color: var(--teal);
+      font-size: 16px;
+    }
+
+    /* ── NETWORK (Module 3) ── */
+    .network-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .network-map {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .network-map-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .network-map-area {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .state-card {
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .state-card--adequate {
+      background: rgba(29,184,126,0.1);
+      color: var(--green);
+      border: 1px solid rgba(29,184,126,0.2);
+    }
+
+    .state-card--gap {
+      background: rgba(217,119,87,0.08);
+      color: var(--orange);
+      border: 1px solid rgba(217,119,87,0.2);
+    }
+
+    .state-name { font-weight: 700; font-size: 14px; }
+    .state-status { font-size: 11px; margin-top: 3px; opacity: 0.8; }
+
+    .network-report {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .network-report-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    /* ── DISTRIBUTION (Module 6) ── */
+    .distribution-timeline {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .dist-phase {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+
+    .dist-phase.revealed { opacity: 1; transform: translateY(0); }
+
+    .dist-phase--now {
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .dist-phase--near {
+      border-color: rgba(13,168,168,0.3);
+    }
+
+    .dist-phase--future {
+      border-color: rgba(13,168,168,0.6);
+      background: rgba(13,168,168,0.06);
+    }
+
+    .dist-phase-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .dist-phase--now .dist-phase-label { color: rgba(255,255,255,0.4); }
+    .dist-phase--near .dist-phase-label { color: var(--teal); }
+    .dist-phase--future .dist-phase-label { color: var(--teal-bright); }
+
+    .dist-phase-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .dist-phase-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .dist-phase-metrics {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dist-metric {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .dist-metric-label { color: rgba(255,255,255,0.4); }
+    .dist-metric-value { color: white; font-weight: 600; }
+    .dist-metric-value--highlight { color: var(--teal); }
+
+    /* ── SUMMARY ── */
+    .summary-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 40px 100px;
+    }
+
+    .summary-label {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--teal);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .summary-headline {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 700;
+      color: white;
+      max-width: 680px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .summary-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.5);
+      max-width: 560px;
+      line-height: 1.6;
+      margin-bottom: 52px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-bottom: 52px;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .summary-stat {
+      padding: 24px 20px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .summary-stat:last-child { border-right: none; }
+
+    .summary-stat-number {
+      font-size: clamp(24px, 3.5vw, 42px);
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .summary-stat-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    .summary-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.3);
+      font-size: 13px;
+    }
+
+    .summary-footer-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .summary-anthropic {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    /* ── OPERATIONS FEED ── */
+    .ops-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 64px 100px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      min-height: 0;
+    }
+
+    .ops-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+
+    .ops-timer {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 4px;
+    }
+
+    .ops-elapsed {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .ops-elapsed-label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    .ops-vs {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      border-left: 1px solid rgba(255,255,255,0.1);
+      padding-left: 20px;
+    }
+
+    .ops-vs strong {
+      display: block;
+      font-size: 18px;
+      color: rgba(255,255,255,0.35);
+      text-decoration: line-through;
+      font-weight: 700;
+    }
+
+    .ops-feed {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      min-height: 0;
+    }
+
+    .agent-entry {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .agent-entry.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .agent-entry:last-child { border-bottom: none; }
+
+    .agent-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .agent-body { flex: 1; min-width: 0; }
+
+    .agent-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+
+    .agent-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .agent-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .agent-status--working {
+      background: rgba(13,168,168,0.15);
+      color: var(--teal);
+    }
+
+    .agent-status--done {
+      background: rgba(29,184,126,0.12);
+      color: var(--green);
+    }
+
+    .agent-status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .agent-status--working .agent-status-dot {
+      animation: pulse-dot 0.8s ease-in-out infinite;
+    }
+
+    .agent-output {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .agent-meta {
+      font-size: 10px;
+      color: rgba(255,255,255,0.2);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .agent-duration {
+      color: rgba(255,255,255,0.3);
+      font-weight: 600;
+    }
+
+    .ops-result {
+      flex-shrink: 0;
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: rgba(29,184,126,0.08);
+      border: 1px solid rgba(29,184,126,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .ops-result.visible { opacity: 1; }
+
+    .ops-result-left { display: flex; align-items: center; gap: 12px; }
+
+    .ops-result-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .ops-result-label { font-size: 16px; font-weight: 800; color: var(--green); }
+    .ops-result-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 1px; }
+
+    .ops-result-amounts {
+      display: flex;
+      gap: 24px;
+      text-align: right;
+    }
+
+    .ops-result-amount { }
+    .ops-result-amount-label { font-size: 10px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.08em; }
+    .ops-result-amount-value { font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.85); }
+
+    /* ── TYPEWRITER ── */
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--teal);
+      vertical-align: text-bottom;
+      margin-left: 1px;
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    /* ── DATA SOURCES WALL (Module 01) ── */
+    .ds-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .ds-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.06);
+      background: rgba(0,0,0,0.02);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.35s ease, transform 0.35s ease, background 0.3s, border-color 0.3s;
+    }
+
+    .ds-row.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .ds-row.loaded {
+      background: rgba(13,168,168,0.07);
+      border-color: rgba(13,168,168,0.25);
+    }
+
+    .ds-icon { font-size: 14px; flex-shrink: 0; width: 20px; text-align: center; }
+
+    .ds-info { flex: 1; min-width: 0; }
+
+    .ds-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ds-detail {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ds-status {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      color: var(--gray-400);
+      transition: color 0.3s;
+    }
+
+    .ds-status.accessing { color: var(--orange); }
+    .ds-status.loaded { color: var(--green); }
+
+    /* ── DECISION MATRIX (Module 02) ── */
+    .dm-phase { display: flex; flex-direction: column; gap: 0; flex: 1; min-height: 0; }
+
+    .dm-params {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      background: var(--navy);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .dm-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .dm-param {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .dm-param.visible { opacity: 1; transform: translateY(0); }
+
+    .dm-param-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 500;
+      width: 170px;
+      flex-shrink: 0;
+    }
+
+    .dm-bar-wrap {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .dm-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .dm-param-value {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+      width: 100px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── SVG NETWORK MAP (Module 03) ── */
+    .svg-map-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .svg-map-wrap svg { width: 100%; height: 100%; }
+
+    .state-path { transition: fill 0.5s, stroke 0.3s; }
+    .state-path--adequate { fill: rgba(13,168,168,0.12); stroke: rgba(13,168,168,0.4); }
+    .state-path--gap { fill: rgba(217,119,87,0.15); stroke: rgba(217,119,87,0.5); }
+    .state-path--inactive { fill: rgba(255,255,255,0.04); stroke: rgba(255,255,255,0.1); }
+
+    .city-hub { transition: r 0.4s, opacity 0.4s; }
+    .city-label { font-size: 9px; fill: rgba(255,255,255,0.55); font-family: 'Inter', sans-serif; font-weight: 500; }
+    .state-label { font-size: 11px; fill: rgba(255,255,255,0.7); font-family: 'Inter', sans-serif; font-weight: 700; }
+
+    .provider-dot { opacity: 0; transition: opacity 0.3s; }
+    .provider-dot.show { opacity: 1; }
+
+    .gap-ring { opacity: 0; transition: opacity 0.5s; }
+    .gap-ring.show { opacity: 1; }
+
+    /* ── DATA SOURCE COLORS (light bg fix) ── */
+    .ds-row {
+      border: 1px solid rgba(0,0,0,0.06);
+      background: rgba(0,0,0,0.02);
+    }
+    .ds-label { color: var(--text); }
+    .ds-detail { color: var(--text-muted); }
+    .ds-status { color: var(--gray-400); }
+    .ds-status.accessing { color: var(--orange); }
+    .ds-status.loaded { color: var(--green); }
+
+    /* ── DM SOURCE LINE ── */
+    .dm-param-bar-col { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .dm-param-source {
+      font-size: 9px;
+      color: rgba(255,255,255,0.35);
+      font-style: italic;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+
+    /* ── NEXT PILL ── */
+    .next-pill {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      padding: 9px 22px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 24px;
+      color: rgba(255,255,255,0.6);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      letter-spacing: 0.04em;
+      transition: all 0.15s;
+      font-family: var(--font-body);
+    }
+    .next-pill:hover {
+      background: rgba(255,255,255,0.18);
+      color: white;
+    }
+
+    /* ── AVERY COMPARISON (Module 04) ── */
+    .avery-compare {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .avery-compare-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .avery-grid { display: flex; flex-direction: column; gap: 4px; }
+    .avery-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 1fr;
+      gap: 8px;
+      align-items: start;
+      font-size: 11px;
+    }
+    .avery-dim { color: rgba(255,255,255,0.4); font-weight: 600; font-size: 10px; padding-top: 4px; }
+    .avery-cell { padding: 4px 8px; border-radius: 4px; line-height: 1.4; }
+    .avery-cell--bad { background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.4); }
+    .avery-cell--good { background: rgba(13,168,168,0.12); color: #0da8a8; font-weight: 500; }
+
+    /* ── CLAIMS PIPELINE CTA ── */
+    .claims-pipeline-cta {
+      font-size: 12px;
+      color: var(--teal);
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 8px;
+      text-align: right;
+    }
+    .claims-pipeline-cta:hover { color: var(--teal-bright); }
+
+    /* ── ARCHITECTURE DIAGRAM (Ops Feed) ── */
+    .arch-diagram {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+    .arch-title {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 8px;
+    }
+    .arch-legend {
+      display: flex; align-items: center; gap: 16px;
+      font-size: 10px; color: rgba(255,255,255,0.35); margin-bottom: 10px;
+    }
+    .arch-badge {
+      font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 3px; letter-spacing: 0.05em;
+    }
+    .arch-badge--mcp { background: rgba(99,179,237,0.2); color: #63b3ed; border: 1px solid rgba(99,179,237,0.3); }
+    .arch-badge--skill { background: rgba(217,119,87,0.15); color: var(--orange); border: 1px solid rgba(217,119,87,0.3); }
+    .arch-badge--agent { background: rgba(13,168,168,0.2); color: var(--teal); border: 1px solid rgba(13,168,168,0.4); }
+    .arch-badge--human { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.1); }
+    .arch-flow { display: flex; flex-direction: column; gap: 6px; }
+    .arch-row { display: flex; align-items: center; }
+    .arch-post-row { display: flex; align-items: center; margin-left: 0; padding-left: 8px; }
+    .arch-node {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 5px 8px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      min-width: 76px; text-align: center;
+      transition: all 0.3s;
+    }
+    .arch-node.working {
+      border-color: var(--teal);
+      background: rgba(13,168,168,0.12);
+      box-shadow: 0 0 14px rgba(13,168,168,0.3);
+    }
+    .arch-node.completed {
+      border-color: rgba(29,184,126,0.4);
+      background: rgba(29,184,126,0.06);
+    }
+    .arch-node-emoji { font-size: 13px; margin-bottom: 2px; }
+    .arch-node-name { font-size: 8px; font-weight: 600; color: rgba(255,255,255,0.7); white-space: nowrap; }
+    .arch-node-badge { margin-top: 2px; }
+    .arch-node-label { font-size: 7px; color: rgba(255,255,255,0.3); margin-top: 1px; white-space: nowrap; }
+    .arch-arrow { color: rgba(255,255,255,0.2); font-size: 13px; padding: 0 3px; flex-shrink: 0; }
+    .arch-arrow.lit { color: var(--teal); }
+    .arch-split-label {
+      font-size: 9px; color: rgba(255,255,255,0.25);
+      padding: 0 8px; white-space: nowrap;
+    }
+    .arch-post-intro {
+      font-size: 9px; color: rgba(255,255,255,0.3);
+      padding-right: 8px; white-space: nowrap;
+    }
+
+    /* ── NETWORK HOOD ── */
+    .network-hood {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 10px 16px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      margin-top: 10px;
+      flex-shrink: 0;
+      transition: opacity 0.5s;
+    }
+    .network-hood-title {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--teal);
+      white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+    }
+    .network-hood-items { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hood-item { display: flex; align-items: flex-start; gap: 5px; }
+    .hood-item-icon { font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+    .hood-item-text { font-size: 10px; color: var(--text-muted); line-height: 1.35; }
+
+    /* ── DISTRIBUTION LAYOUT ── */
+    .dist-layout { display: grid; grid-template-columns: 210px 1fr; gap: 18px; flex: 1; min-height: 0; }
+    .dist-waterfall {
+      display: flex; flex-direction: column; gap: 14px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+    }
+    .dist-waterfall-title {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--teal); margin-bottom: 2px;
+    }
+    .dist-bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .dist-bar-label { font-size: 10px; color: rgba(255,255,255,0.45); }
+    .dist-bar-track { height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+    .dist-bar-fill { height: 100%; border-radius: 4px; transition: width 0.9s cubic-bezier(0.4,0,0.2,1); }
+    .dist-bar-pct { font-size: 12px; font-weight: 700; }
+    .dist-phases { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+    /* ── KEYBOARD HINT ── */
+    .keyboard-hint {
+      position: fixed;
+      bottom: 20px;
+      left: 24px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .kbd {
+      padding: 2px 6px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 3px;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <iframe id="claude-embed"
+    src="https://claude.blaze.antspace.dev/embed"
+    style="display:none"
+    title="Claude AI">
+  </iframe>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@19",
+      "react-dom/client": "https://esm.sh/react-dom@19/client",
+      "htm": "https://esm.sh/htm@3"
+    }
+  }
+  </script>
+
+  <script type="module">
+    import React, { useState, useEffect, useRef, useCallback } from 'react';
+    import { createRoot } from 'react-dom/client';
+    import htm from 'htm';
+
+    const html = htm.bind(React.createElement);
+
+    // ── EMPLOYER SCENARIO ──
+    const EMPLOYER = {
+      name: 'NovaCrest Corporation',
+      industry: 'Advanced Manufacturing',
+      employees: '82,000',
+      coveredLives: '204,000',
+      annualSpend: '$1.82B',
+      states: 'OH, IN, MI, IL, WI, MN',
+      avgAge: '42.3 years',
+      genderMix: '67% male / 33% female',
+      currentCarrier: 'Traditional fully-insured plan',
+      planType: 'Moving to self-insured (ASO)',
+    };
+
+    // ── CLAUDE API ──
+    let iframeReady = false;
+    window.addEventListener('load', () => { iframeReady = true; });
+
+    function callClaude({ system, message, onChunk, onDone, onError }) {
+      const iframe = document.getElementById('claude-embed');
+      if (!iframe) { onError?.('Claude embed not found'); return () => {}; }
+
+      const id = 'cladius-' + Date.now() + '-' + Math.floor(Math.random() * 9999);
+      let active = true;
+
+      const handler = (event) => {
+        if (!active) return;
+        if (event.origin !== 'https://claude.blaze.antspace.dev') return;
+        const msg = event.data;
+        if (!msg || msg.id !== id) return;
+        if (msg.type === 'chat-delta') onChunk?.(msg.text);
+        if (msg.type === 'chat-done') { active = false; window.removeEventListener('message', handler); onDone?.(msg.fullText); }
+        if (msg.type === 'chat-error') { active = false; window.removeEventListener('message', handler); onError?.(msg.error); }
+      };
+
+      window.addEventListener('message', handler);
+
+      const send = () => {
+        iframe.contentWindow.postMessage({
+          type: 'chat', id,
+          system,
+          messages: [{ role: 'user', content: message }],
+          model: 'claude-sonnet-4-6',
+          max_tokens: 1500,
+        }, 'https://claude.blaze.antspace.dev');
+      };
+
+      if (document.readyState === 'complete') { send(); }
+      else { window.addEventListener('load', send, { once: true }); }
+
+      return () => { active = false; window.removeEventListener('message', handler); };
+    }
+
+    // ── TYPEWRITER HOOK ──
+    function useTypewriter() {
+      const [text, setText] = useState('');
+      const [active, setActive] = useState(false);
+      const timerRef = useRef(null);
+
+      const type = useCallback((fullText, speed = 12, delay = 400) => {
+        setText('');
+        setActive(true);
+        let i = 0;
+        clearInterval(timerRef.current);
+        setTimeout(() => {
+          timerRef.current = setInterval(() => {
+            if (i < fullText.length) { i++; setText(fullText.slice(0, i)); }
+            else { clearInterval(timerRef.current); setActive(false); }
+          }, speed);
+        }, delay);
+      }, []);
+
+      useEffect(() => () => clearInterval(timerRef.current), []);
+      return { text, active, type };
+    }
+
+    // ── SHARED COMPONENTS ──
+    function StatBar({ stats }) {
+      return html`
+        <div className="stat-bar">
+          ${stats.map(s => html`
+            <div key=${s.label} className="stat-item">
+              <div className="stat-label">${s.label}</div>
+              <div className="stat-comparison">
+                <span className="stat-before">${s.before}</span>
+                <span className="stat-arrow">→</span>
+                <span className="stat-after">${s.after}</span>
+              </div>
+            </div>
+          `)}
+        </div>
+      `;
+    }
+
+    function Processing() {
+      return html`
+        <div className="processing-indicator">
+          <div className="processing-dot"></div>
+          <div className="processing-dot"></div>
+          <div className="processing-dot"></div>
+          <span>Cladius AI processing…</span>
+        </div>
+      `;
+    }
+
+    // ── SECTION 0: HERO ──
+    function HeroSection({ onNext }) {
+      return html`
+        <div className="section section--dark">
+          <div className="hero">
+            <div className="hero-eyebrow">Anthropic · Healthcare</div>
+            <div className="hero-wordmark">
+              <span>Cladius</span>
+            </div>
+            <div className="hero-subtitle">Health Insurance Plan</div>
+            <div className="hero-tagline">
+              What if you built a health plan from scratch today — with AI in every layer?
+            </div>
+            <div className="hero-badge">
+              <div className="hero-badge-dot"></div>
+              <div className="hero-badge-text">
+                Demonstrating for <strong>${EMPLOYER.name}</strong> ·
+                ${EMPLOYER.coveredLives} covered lives ·
+                ${EMPLOYER.annualSpend} annual health spend
+              </div>
+            </div>
+            <button className="btn-primary" onClick=${onNext}>
+              Begin the tour →
+            </button>
+            <div className="hero-modules">
+              ${['Actuarial', 'Products', 'Network', 'Members', 'Claims', 'Distribution'].map((m, i) => html`
+                <div key=${m} className="hero-module-chip">
+                  <span>0${i+1}</span>${m}
+                </div>
+              `)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ── SECTION 1: ACTUARIAL ──
+    const ACTUARIAL_SYSTEM = `You are the Cladius actuarial AI — the world's most sophisticated real-time health insurance pricing engine. Combine claims analytics, demographic modeling, geographic cost variation, utilization patterns, and predictive health modeling to produce instantaneous actuarial assessments.
+
+Format your response with these exact sections:
+RISK TIER ASSESSMENT
+[2-3 sentences]
+
+KEY RISK DRIVERS
+[4-6 bullet points with specific data points]
+
+PREMIUM RATE TABLE (Per Employee Per Month)
+[Show a clean table: tier | base premium | recommended premium | expected loss ratio]
+Tiers: Employee Only | Employee + Spouse | Employee + Child(ren) | Family
+
+EXPECTED CLAIMS EXPERIENCE
+[PMPM, projected annual spend, trend factor, high-cost claimant exposure]
+
+ACTUARIAL CONFIDENCE
+[One sentence certifying the assessment with a confidence range]
+
+Use specific dollar amounts. Be authoritative and precise. This is a live actuarial computation, not an estimate.`;
+
+    const ACTUARIAL_MESSAGE = `Price the following employer group for a Cladius self-insured health plan:
+
+Employer: ${EMPLOYER.name}
+Industry: ${EMPLOYER.industry} (automotive components, precision machining, heavy assembly)
+Primary HQ: Columbus, OH — multi-state footprint: OH 58%, IN 14%, MI 11%, IL 9%, WI 5%, MN 3%
+Total Eligible Employees: 82,000 | Covered Lives: 204,000
+Age Distribution: 18–34 (22%), 35–44 (29%), 45–54 (27%), 55–64 (22%)
+Gender: 67% male, 33% female
+Occupational Mix: 38% white-collar/office, 39% blue-collar manufacturing floor, 23% skilled trades
+Prior Year Claims: $1.82B total | PMPM: $743 | Loss ratio: 87.4%
+High-Cost Claimants (>$100K): 127 members across 12 catastrophic cases
+Chronic Condition Prevalence: Diabetes 14.2%, Hypertension 22.8%, MSK/Ortho 31.4%, Behavioral Health 18.9%
+Plan Design Requested: $1,500/$3,000 deductible, $4,500/$9,000 OOP max, 80/20 coinsurance, broad PPO
+Effective Date: January 1, 2027`;
+
+    const DATA_SOURCES = [
+      { icon: '🗂', label: 'Claims Database', detail: '204,000 covered lives · 36 months history', ms: 0 },
+      { icon: '🗺', label: 'Geographic Cost Index', detail: 'OH +2.3% · IN −1.1% · MI +4.2%', ms: 700 },
+      { icon: '📊', label: 'CDC Actuarial Tables', detail: 'Mortality/morbidity by age & gender cohort', ms: 1400 },
+      { icon: '💊', label: 'Pharma Trend Database', detail: '8.9% annual drug trend · specialty Rx watch', ms: 2100 },
+      { icon: '🦴', label: 'MSK Utilization Benchmarks', detail: 'Manufacturing sector · 1.14× risk multiplier', ms: 2800 },
+      { icon: '🧠', label: 'Behavioral Health Index', detail: '18.9% prevalence · regional access gaps', ms: 3500 },
+      { icon: '📈', label: 'Competitor Rate Intelligence', detail: 'Large group market · OH/IN/MI 2026 trends', ms: 4200 },
+      { icon: '🛡', label: 'Reinsurance Quotes', detail: 'Stop-loss markets · $150K attachment point', ms: 4900 },
+    ];
+
+    function ActuarialSection() {
+      const [output, setOutput] = useState('');
+      const [loading, setLoading] = useState(false);
+      const [done, setDone] = useState(false);
+      const [dsVisible, setDsVisible] = useState(new Set());
+      const [dsLoaded, setDsLoaded] = useState(new Set());
+      const [phase, setPhase] = useState('idle'); // idle | loading-sources | analyzing | done
+      const cancelRef = useRef(null);
+      const timersRef = useRef([]);
+
+      const generate = () => {
+        if (phase !== 'idle' && phase !== 'done') return;
+        setOutput('');
+        setDsVisible(new Set());
+        setDsLoaded(new Set());
+        setPhase('loading-sources');
+        setDone(false);
+        timersRef.current.forEach(clearTimeout);
+        timersRef.current = [];
+
+        DATA_SOURCES.forEach((ds, i) => {
+          const t1 = setTimeout(() => {
+            setDsVisible(prev => new Set([...prev, i]));
+            const t2 = setTimeout(() => {
+              setDsLoaded(prev => new Set([...prev, i]));
+              if (i === DATA_SOURCES.length - 1) {
+                setPhase('analyzing');
+                setLoading(true);
+                cancelRef.current = callClaude({
+                  system: ACTUARIAL_SYSTEM,
+                  message: ACTUARIAL_MESSAGE,
+                  onChunk: (chunk) => setOutput(prev => prev + chunk),
+                  onDone: () => { setLoading(false); setDone(true); setPhase('done'); },
+                  onError: () => {
+                    setOutput('⚠ Deploy to cladius-health.orbit.antspace.dev to see live actuarial analysis.');
+                    setLoading(false); setPhase('done'); setDone(true);
+                  },
+                });
+              }
+            }, 450);
+            timersRef.current.push(t2);
+          }, ds.ms);
+          timersRef.current.push(t1);
+        });
+      };
+
+      useEffect(() => () => {
+        cancelRef.current?.();
+        timersRef.current.forEach(clearTimeout);
+      }, []);
+
+      return html`
+        <div className="section section--light">
+          <div className="module-inner">
+            <div className="module-top">
+              <div>
+                <div className="module-number">Module 01</div>
+                <div className="module-title">Actuarial Underwriting</div>
+                <div className="module-problem">
+                  Traditional carriers spend 6 months and $1.8–2.5M in actuarial consulting to price a group renewal.
+                  Cladius ingests 8 live data feeds and prices in real-time — recalibrated daily, not annually.
+                </div>
+              </div>
+              <button className="btn-secondary" onClick=${generate} disabled=${phase === 'loading-sources' || phase === 'analyzing'}>
+                ${phase === 'idle' ? 'Price NovaCrest →' : phase === 'loading-sources' ? 'Accessing data feeds…' : phase === 'analyzing' ? 'AI analyzing…' : 'Re-run ↺'}
+              </button>
+            </div>
+
+            <div className="demo-area">
+              <div className="demo-panel">
+                <div className="demo-panel-label">
+                  ${phase === 'idle' ? 'Data Sources' : phase === 'loading-sources' ? 'Ingesting data feeds…' : 'Data feeds loaded ✓'}
+                </div>
+                <div className="ds-list">
+                  ${DATA_SOURCES.map((ds, i) => html`
+                    <div key=${i} className=${'ds-row' + (dsVisible.has(i) ? ' visible' : '') + (dsLoaded.has(i) ? ' loaded' : '')}>
+                      <div className="ds-icon">${ds.icon}</div>
+                      <div className="ds-info">
+                        <div className="ds-label">${ds.label}</div>
+                        <div className="ds-detail">${ds.detail}</div>
+                      </div>
+                      <div className=${'ds-status' + (dsLoaded.has(i) ? ' loaded' : dsVisible.has(i) ? ' accessing' : '')}>
+                        ${dsLoaded.has(i) ? 'Loaded ✓' : dsVisible.has(i) ? 'Accessing…' : '—'}
+                      </div>
+                    </div>
+                  `)}
+                </div>
+              </div>
+
+              <div className="demo-panel" style=${{ position: 'relative' }}>
+                <div className="demo-panel-label">Actuarial Analysis — Live AI Output</div>
+                ${loading && html`<${Processing} />`}
+                <div className="output-area">
+                  ${output
+                    ? html`${output}${loading ? html`<span className="output-cursor"></span>` : ''}`
+                    : html`<div className="output-placeholder">Click "Price NovaCrest" — watch Cladius AI ingest 8 data sources, then price 204,000 lives in real-time…</div>`
+                  }
+                </div>
+              </div>
+            </div>
+
+            <${StatBar} stats=${[
+              { label: 'Pricing Cycle', before: '6 months', after: 'Real-time' },
+              { label: 'Actuarial Cost', before: '$1.8M/yr', after: '~$0' },
+              { label: 'Recalibration', before: 'Annual renewal', after: 'Continuous' },
+            ]} />
+          </div>
+        </div>
+      `;
+    }
+
+    // ── SECTION 2: PRODUCT DESIGN ──
+    const PLANS = [
+      {
+        tier: 'essential',
+        name: 'Essential',
+        tagline: 'Value coverage for healthy members',
+        price: '$412',
+        recommended: false,
+        features: [
+          '$2,500/$5,000 deductible',
+          '$7,000/$14,000 OOP max',
+          '70/30 coinsurance in-network',
+          'Preventive care: 100% covered',
+          'Generic Rx: $10 copay',
+          'Telehealth: $0 copay',
+        ],
+        enrollment: '31%',
+        delay: 0,
+      },
+      {
+        tier: 'premier',
+        name: 'Premier',
+        tagline: 'Comprehensive — HSA eligible',
+        price: '$687',
+        recommended: true,
+        features: [
+          '$1,500/$3,000 deductible',
+          '$4,500/$9,000 OOP max',
+          '80/20 coinsurance in-network',
+          'Preventive care: 100% covered',
+          'Generic Rx: $5 copay',
+          'Telehealth: $0 copay',
+          'Mental health: $0 copay first 5 visits',
+        ],
+        enrollment: '52%',
+        delay: 300,
+      },
+      {
+        tier: 'executive',
+        name: 'Executive',
+        tagline: 'Maximum coverage, zero surprises',
+        price: '$1,104',
+        recommended: false,
+        features: [
+          '$500/$1,000 deductible',
+          '$2,000/$4,000 OOP max',
+          '90/10 coinsurance in-network',
+          'Preventive care: 100% covered',
+          'Brand Rx: $25 copay',
+          'International coverage included',
+          'Concierge care navigation',
+        ],
+        enrollment: '17%',
+        delay: 600,
+      },
+    ];
+
+    const DM_PARAMS = [
+      { label: 'Population Health Risk', value: 'HIGH', score: 82, color: '#e05252', source: 'Diabetes 14.2% · Hypertension 22.8% · MSK 31.4% · avg age 42.3' },
+      { label: 'Cost Sensitivity', value: 'MEDIUM', score: 55, color: '#d97757', source: 'PMPM $743 vs benchmark $698 · 67% blue-collar, cost-aware cohort' },
+      { label: 'Network Breadth Need', value: 'CRITICAL', score: 94, color: '#0da8a8', source: '6-state footprint · 204K lives · complex specialty & occupational mix' },
+      { label: 'Behavioral Health Need', value: 'HIGH', score: 78, color: '#e05252', source: 'BH prevalence 18.9% · WI/IL regional access gaps identified' },
+      { label: 'HSA Adoption Potential', value: 'MEDIUM', score: 48, color: '#d97757', source: 'Avg age 42.3 · 38% white-collar · income mix moderate across sites' },
+      { label: 'Employer Cost Target', value: '$687 PMPM', score: 65, color: '#1db87e', source: '$1.82B budget ÷ 204K lives ÷ 12 = $743 current; target is 7.5% reduction' },
+    ];
+
+    function ProductDesignSection() {
+      const [phase, setPhase] = useState('idle'); // idle | matrix | revealed
+      const [dmVisible, setDmVisible] = useState(new Set());
+      const [dmFilled, setDmFilled] = useState(new Set());
+      const timersRef = useRef([]);
+
+      const reveal = () => {
+        if (phase !== 'idle') return;
+        setPhase('matrix');
+        timersRef.current.forEach(clearTimeout);
+        timersRef.current = [];
+
+        DM_PARAMS.forEach((p, i) => {
+          const t1 = setTimeout(() => {
+            setDmVisible(prev => new Set([...prev, i]));
+            const t2 = setTimeout(() => setDmFilled(prev => new Set([...prev, i])), 80);
+            timersRef.current.push(t2);
+          }, i * 280);
+          timersRef.current.push(t1);
+        });
+
+        const tReveal = setTimeout(() => setPhase('revealed'), DM_PARAMS.length * 280 + 800);
+        timersRef.current.push(tReveal);
+      };
+
+      useEffect(() => () => timersRef.current.forEach(clearTimeout), []);
+
+      const revealed = phase === 'revealed';
+
+      return html`
+        <div className="section section--light">
+          <div className="module-inner">
+            <div className="module-top">
+              <div>
+                <div className="module-number">Module 02</div>
+                <div className="module-title">Product Design & Consumer Choice</div>
+                <div className="module-problem">
+                  Traditional plan design takes 18 months, produces 2–3 generic options, and results in 31% passive auto-enrollment.
+                  Cladius analyzes population parameters and designs employer-specific plans in seconds.
+                </div>
+              </div>
+              <button className="btn-secondary" onClick=${reveal} disabled=${phase !== 'idle'}>
+                ${phase === 'idle' ? 'Design Plans for NovaCrest →' : phase === 'matrix' ? 'Analyzing population…' : 'Plans Generated ✓'}
+              </button>
+            </div>
+
+            ${(phase === 'matrix' || revealed) && html`
+              <div className="dm-params" style=${{ marginBottom: revealed ? '14px' : '0' }}>
+                <div className="dm-title">Population Analysis — NovaCrest 82,000 employees</div>
+                ${DM_PARAMS.map((p, i) => html`
+                  <div key=${i} className=${'dm-param' + (dmVisible.has(i) ? ' visible' : '')}>
+                    <div className="dm-param-label">${p.label}</div>
+                    <div className="dm-param-bar-col">
+                      <div className="dm-bar-wrap">
+                        <div className="dm-bar-fill" style=${{ width: dmFilled.has(i) ? p.score + '%' : '0%', background: p.color }}></div>
+                      </div>
+                      <div className="dm-param-source">${p.source}</div>
+                    </div>
+                    <div className="dm-param-value">${p.value}</div>
+                  </div>
+                `)}
+              </div>
+            `}
+
+            <div className=${'plans-grid' + (revealed ? '' : '')} style=${{ flex: revealed ? '1' : '0', minHeight: 0, overflow: 'hidden', transition: 'flex 0.4s' }}>
+              ${revealed && PLANS.map((plan, pi) => html`
+                <div
+                  key=${plan.tier}
+                  className=${'plan-card plan-card--' + plan.tier + ' revealed'}
+                  style=${{ transitionDelay: pi * 150 + 'ms' }}
+                >
+                  ${plan.recommended && html`<div className="plan-recommended">★ Recommended for NovaCrest</div>`}
+                  <div className="plan-name">${plan.name}</div>
+                  <div className="plan-tagline">${plan.tagline}</div>
+                  <div className="plan-price">${plan.price}</div>
+                  <div className="plan-price-sub">per employee per month (EE Only)</div>
+                  <ul className="plan-features">
+                    ${plan.features.map(f => html`<li key=${f} className="plan-feature">${f}</li>`)}
+                  </ul>
+                  <div className="plan-enrollment">
+                    Projected enrollment: <strong>${plan.enrollment}</strong> of NovaCrest members
+                  </div>
+                </div>
+              `)}
+            </div>
+
+            ${phase === 'idle' && html`
+              <div style=${{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style=${{ textAlign: 'center', color: 'var(--gray-400)', fontSize: '14px' }}>
+                  Click "Design Plans for NovaCrest" to watch Cladius analyze population parameters and generate tailored plan options in real-time.
+                </div>
+              </div>
+            `}
+
+            <${StatBar} stats=${[
+              { label: 'Design Cycle', before: '18 months', after: '4 minutes' },
+              { label: 'Plan Options', before: '2–3 generic', after: 'Infinite, personalized' },
+              { label: 'Active Enrollment', before: '31%', after: '91%' },
+            ]} />
+          </div>
+        </div>
+      `;
+    }
+
+    // ── SECTION 3: NETWORK ──
+    const STATES = [
+      { name: 'Ohio', abbr: 'OH', status: 'adequate', pct: '58%', providers: '4,821' },
+      { name: 'Indiana', abbr: 'IN', status: 'adequate', pct: '14%', providers: '1,204' },
+      { name: 'Michigan', abbr: 'MI', status: 'adequate', pct: '11%', providers: '1,876' },
+      { name: 'Illinois', abbr: 'IL', status: 'gap', pct: '9%', providers: '892', gap: 'Rural southern IL — 3 specialty gaps' },
+      { name: 'Wisconsin', abbr: 'WI', status: 'gap', pct: '5%', providers: '634', gap: 'Psychiatry shortage in Fox Valley region' },
+      { name: 'Minnesota', abbr: 'MN', status: 'adequate', pct: '3%', providers: '712' },
+    ];
+
+    const NETWORK_REPORT = `NETWORK ADEQUACY ANALYSIS — NOVACREST CORPORATION
+Generated: Real-time | Coverage: 6-state footprint
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OVERALL NETWORK SCORE: 94.2 / 100 ✓ ADEQUATE
+
+Total contracted providers: 10,139
+In-network access ratio: 96.8% of NovaCrest members
+  within 15 miles of PCP
+Specialty access ratio: 89.4% within 30 miles
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IDENTIFIED GAPS (2 flagged)
+
+⚠ ILLINOIS — Rural Southern IL
+  3 specialty gaps: Orthopedic Surgery, Cardiology, GI
+  Affected members: ~1,840 (2.2% of IL population)
+  Recommendation: Contract discussions initiated with
+  Southern Illinois Healthcare (SIH) — estimated close: 14 days
+
+⚠ WISCONSIN — Fox Valley Region
+  Behavioral Health / Psychiatry shortage
+  Affected members: ~960 (13.4% of WI population)
+  Recommendation: Virtual psychiatry network (Talkspace
+  Enterprise) auto-activated for this cohort
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+LEAKAGE ANALYSIS
+Out-of-network utilization (prior year): 23.4%
+Projected Cladius out-of-network rate: 4.1%
+Estimated annual savings from leakage reduction: $38.2M
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NEXT REVIEW: Continuous (updated 24/7)
+Traditional carriers: Quarterly review cycle`;
+
+    // Provider dots: [x, y, state]
+    const PROVIDER_DOTS = [
+      // Ohio cluster (Columbus area)
+      ...[...Array(22)].map((_,i) => ({ x: 340 + (i%5)*14 - 28, y: 165 + Math.floor(i/5)*12, s:'oh' })),
+      // Indiana cluster
+      ...[...Array(14)].map((_,i) => ({ x: 258 + (i%4)*13 - 18, y: 188 + Math.floor(i/4)*12, s:'in' })),
+      // Michigan cluster
+      ...[...Array(16)].map((_,i) => ({ x: 308 + (i%4)*14 - 18, y: 78 + Math.floor(i/4)*12, s:'mi' })),
+      // Illinois cluster (Chicago + central)
+      ...[...Array(10)].map((_,i) => ({ x: 178 + (i%3)*13 - 10, y: 168 + Math.floor(i/3)*13, s:'il' })),
+      // Wisconsin cluster
+      ...[...Array(8)].map((_,i) => ({ x: 208 + (i%4)*12, y: 92 + Math.floor(i/4)*14, s:'wi' })),
+      // Minnesota cluster
+      ...[...Array(8)].map((_,i) => ({ x: 82 + (i%4)*14, y: 72 + Math.floor(i/4)*16, s:'mn' })),
+    ];
+
+    function NetworkSection() {
+      const { text, active, type } = useTypewriter();
+      const [started, setStarted] = useState(false);
+      const [dotsShown, setDotsShown] = useState(new Set());
+      const [gapsShown, setGapsShown] = useState(false);
+      const timersRef = useRef([]);
+
+      const analyze = () => {
+        if (started) return;
+        setStarted(true);
+        timersRef.current.forEach(clearTimeout);
+
+        // Animate provider dots appearing
+        PROVIDER_DOTS.forEach((_, i) => {
+          const t = setTimeout(() => setDotsShown(prev => new Set([...prev, i])), i * 35 + 200);
+          timersRef.current.push(t);
+        });
+
+        // Show gap rings after dots
+        const tGap = setTimeout(() => setGapsShown(true), PROVIDER_DOTS.length * 35 + 600);
+        timersRef.current.push(tGap);
+
+        // Typewriter report
+        type(NETWORK_REPORT, 8, 300);
+      };
+
+      useEffect(() => () => timersRef.current.forEach(clearTimeout), []);
+
+      return html`
+        <div className="section section--light">
+          <div className="module-inner">
+            <div className="module-top">
+              <div>
+                <div className="module-number">Module 03</div>
+                <div className="module-title">Network Development</div>
+                <div className="module-problem">
+                  Traditional carriers review network adequacy quarterly — by then, members have already gone out-of-network.
+                  Cladius monitors continuously and surfaces gaps before they become leakage.
+                </div>
+              </div>
+              <button className="btn-secondary" onClick=${analyze} disabled=${started}>
+                ${started ? 'Analysis Complete ✓' : 'Analyze Network →'}
+              </button>
+            </div>
+
+            <div className="network-layout">
+              <div className="network-map">
+                <div className="network-map-title">NovaCrest 6-State Coverage Footprint</div>
+                <div className="svg-map-wrap">
+                  <svg viewBox="0 0 500 310" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                      <radialGradient id="glow-teal" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#0da8a8" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#0da8a8" stop-opacity="0"/>
+                      </radialGradient>
+                      <radialGradient id="glow-gap" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#d97757" stop-opacity="0.5"/>
+                        <stop offset="100%" stop-color="#d97757" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+
+                    <!-- Minnesota -->
+                    <polygon
+                      className=${'state-path ' + (started ? 'state-path--adequate' : 'state-path--inactive')}
+                      points="28,14 148,14 148,30 155,42 148,170 28,170 28,100 14,100 14,70 28,70"
+                      stroke-width="1.5"
+                    />
+                    <text className="state-label" x="78" y="100">MN</text>
+
+                    <!-- Wisconsin -->
+                    <polygon
+                      className=${'state-path ' + (started ? 'state-path--adequate' : 'state-path--inactive')}
+                      points="155,42 185,32 210,28 238,38 242,50 230,72 238,90 228,165 155,170 148,170 155,42"
+                      stroke-width="1.5"
+                    />
+                    <text className="state-label" x="186" y="115">WI</text>
+
+                    <!-- Michigan Lower Peninsula -->
+                    <polygon
+                      className=${'state-path ' + (started ? 'state-path--adequate' : 'state-path--inactive')}
+                      points="268,44 304,30 342,32 370,44 376,68 362,92 340,104 302,108 276,92 262,72"
+                      stroke-width="1.5"
+                    />
+                    <text className="state-label" x="304" y="76">MI</text>
+
+                    <!-- Illinois -->
+                    <polygon
+                      className=${'state-path ' + (started ? 'state-path--gap' : 'state-path--inactive')}
+                      points="155,170 228,165 230,188 218,198 220,240 208,262 195,280 178,292 162,292 150,278 148,240 148,170"
+                      stroke-width="1.5"
+                    />
+                    <text className="state-label" x="175" y="228">IL</text>
+
+                    <!-- Indiana -->
+                    <polygon
+                      className=${'state-path ' + (started ? 'state-path--adequate' : 'state-path--inactive')}
+                      points="230,165 302,160 302,178 298,200 296,262 268,268 238,262 220,240 218,198 230,188"
+                      stroke-width="1.5"
+                    />
+                    <text className="state-label" x="254" y="220">IN</text>
+
+                    <!-- Ohio -->
+                    <polygon
+                      className=${'state-path ' + (started ? 'state-path--adequate' : 'state-path--inactive')}
+                      points="302,108 380,110 412,126 418,148 408,180 396,222 380,250 352,262 296,262 298,200 302,178 302,160 302,108"
+                      stroke-width="1.5"
+                    />
+                    <text className="state-label" x="350" y="192">OH</text>
+
+                    <!-- Provider dots -->
+                    ${PROVIDER_DOTS.map((d, i) => html`
+                      <circle
+                        key=${i}
+                        className=${'provider-dot' + (dotsShown.has(i) ? ' show' : '')}
+                        cx=${d.x} cy=${d.y} r="2.5"
+                        fill=${d.s === 'il' || d.s === 'wi' ? '#d97757' : '#0da8a8'}
+                        opacity="0.7"
+                      />
+                    `)}
+
+                    <!-- City hubs -->
+                    ${started && html`
+                      <g>
+                        ${[
+                          { x: 366, y: 192, city: 'Columbus' },
+                          { x: 266, y: 214, city: 'Indianapolis' },
+                          { x: 338, y: 78,  city: 'Detroit' },
+                          { x: 178, y: 180, city: 'Chicago' },
+                          { x: 218, y: 148, city: 'Milwaukee' },
+                          { x:  98, y: 96,  city: 'Minneapolis' },
+                        ].map(c => html`
+                          <g key=${c.city}>
+                            <circle cx=${c.x} cy=${c.y} r="14" fill="url(#glow-teal)" />
+                            <circle cx=${c.x} cy=${c.y} r="5" fill="#0da8a8" opacity="0.9" />
+                            <circle cx=${c.x} cy=${c.y} r="5" fill="none" stroke="#0da8a8" stroke-width="1" opacity="0.4">
+                              <animate attributeName="r" from="5" to="14" dur="2s" repeatCount="indefinite" />
+                              <animate attributeName="opacity" from="0.4" to="0" dur="2s" repeatCount="indefinite" />
+                            </circle>
+                            <text className="city-label" x=${c.x + 8} y=${c.y - 8}>${c.city}</text>
+                          </g>
+                        `)}
+                      </g>
+                    `}
+
+                    <!-- Gap rings -->
+                    ${html`
+                      <g className=${'gap-ring' + (gapsShown ? ' show' : '')}>
+                        <circle cx="178" cy="268" r="22" fill="url(#glow-gap)" />
+                        <circle cx="178" cy="268" r="22" fill="none" stroke="#d97757" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" />
+                        <text x="182" y="272" font-size="8" fill="#d97757" font-weight="600" font-family="Inter,sans-serif">⚠ S.IL</text>
+                      </g>
+                      <g className=${'gap-ring' + (gapsShown ? ' show' : '')}>
+                        <circle cx="240" cy="132" r="18" fill="url(#glow-gap)" />
+                        <circle cx="240" cy="132" r="18" fill="none" stroke="#d97757" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" />
+                        <text x="244" y="136" font-size="8" fill="#d97757" font-weight="600" font-family="Inter,sans-serif">⚠ WI</text>
+                      </g>
+                    `}
+
+                    <!-- Legend -->
+                    <g transform="translate(14, 288)">
+                      <circle cx="6" cy="6" r="5" fill="rgba(13,168,168,0.15)" stroke="rgba(13,168,168,0.5)" stroke-width="1"/>
+                      <text x="15" y="10" font-size="8" fill="rgba(0,0,0,0.45)" font-family="Inter,sans-serif">Adequate</text>
+                      <circle cx="72" cy="6" r="5" fill="rgba(217,119,87,0.2)" stroke="rgba(217,119,87,0.6)" stroke-width="1"/>
+                      <text x="81" y="10" font-size="8" fill="rgba(0,0,0,0.45)" font-family="Inter,sans-serif">Gap flagged</text>
+                      <circle cx="156" cy="6" r="3" fill="#0da8a8" opacity="0.7"/>
+                      <text x="163" y="10" font-size="8" fill="rgba(0,0,0,0.45)" font-family="Inter,sans-serif">Provider</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <div className="network-report">
+                <div className="network-report-label">Adequacy Report — Live Analysis</div>
+                ${text
+                  ? html`<pre style=${{ fontFamily: 'var(--font-body)', fontSize: '12px', lineHeight: '1.6', whiteSpace: 'pre-wrap' }}>${text}${active ? html`<span className="typewriter-cursor"></span>` : ''}</pre>`
+                  : html`<div className="output-placeholder" style=${{ fontFamily: 'var(--font-body)' }}>Click "Analyze Network" to run real-time adequacy assessment…</div>`
+                }
+              </div>
+            </div>
+
+            <div className="network-hood" style=${{ opacity: started ? 1 : 0, transition: 'opacity 0.5s' }}>
+              <div className="network-hood-title">HOW THIS WORKS</div>
+              <div className="network-hood-items">
+                <div className="hood-item">
+                  <span className="hood-item-icon">🔄</span>
+                  <span className="hood-item-text">Adequacy scan every 15 min across all 6 states</span>
+                </div>
+                <div className="hood-item">
+                  <span className="hood-item-icon">🗄</span>
+                  <span className="hood-item-text">4 live streams: claims, OON utilization, provider DB, member complaints</span>
+                </div>
+                <div className="hood-item">
+                  <span className="hood-item-icon">⚡</span>
+                  <span className="hood-item-text">Gap auto-flagged when OON rate &gt; 5% in any ZIP cluster</span>
+                </div>
+                <div className="hood-item">
+                  <span className="hood-item-icon">🤝</span>
+                  <span className="hood-item-text">Contract action initiated — 14-day SLA vs 90 days traditional</span>
+                </div>
+              </div>
+            </div>
+
+            <${StatBar} stats=${[
+              { label: 'Review Cycle', before: 'Quarterly', after: 'Continuous' },
+              { label: 'OON Leakage', before: '23.4%', after: '4.1%' },
+              { label: 'Annual Savings', before: '—', after: '$38.2M' },
+            ]} />
+          </div>
+        </div>
+      `;
+    }
+
+    // ── SECTION 4: MEMBER ENGAGEMENT ──
+    const MEMBER_SYSTEM = `You are Cladius, the AI member advocate for the Cladius Health Insurance Plan. You are warm, knowledgeable, empathetic, and genuinely care about helping members navigate their healthcare with confidence.
+
+Member Context:
+- Name: Sarah Chen
+- Employer: NovaCrest Corporation (Software Engineer, Columbus OH)
+- Plan: Cladius Premier (HSA-Compatible) — $1,500/$3,000 deductible, $4,500/$9,000 OOP max, 80/20 coinsurance
+- YTD Deductible Met: $1,200 of $1,500 (individual)
+- YTD OOP Met: $2,100 of $4,500 (individual)
+- Recent: ACL reconstruction (CPT 29888) on June 15 at Ohio State Wexner Medical Center (in-network, Tier 1)
+- Surgeon: Dr. Marcus Webb, MD (in-network, Orthopedic Surgery)
+- Status: Claim CLM-2026-7741 submitted and in adjudication
+
+Answer questions clearly and specifically. Give exact dollar amounts based on her plan. Never say "call us" — handle everything yourself. If human escalation is truly needed, say you'll connect her with the member advocacy team within 2 hours. Keep responses warm but concise — under 150 words.`;
+
+    const SUGGESTED_PROMPTS = [
+      "What's covered for my ACL surgery?",
+      "How much will I owe for my surgery?",
+      "Check the status of my claim",
+      "Help me appeal a denial",
+    ];
+
+    function MemberEngagementSection() {
+      const [messages, setMessages] = useState([
+        {
+          role: 'assistant',
+          content: "Hi Sarah! I'm Cladius, your health plan AI. I can see your ACL surgery with Dr. Webb at Ohio State Wexner on June 15th — that's a great in-network choice. How can I help you today?",
+        },
+      ]);
+      const [input, setInput] = useState('');
+      const [loading, setLoading] = useState(false);
+      const messagesEndRef = useRef(null);
+      const cancelRef = useRef(null);
+
+      useEffect(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+      }, [messages]);
+
+      const send = useCallback((text) => {
+        const userText = (text || input).trim();
+        if (!userText || loading) return;
+        setInput('');
+        setMessages(prev => [...prev, { role: 'user', content: userText }]);
+        setLoading(true);
+
+        let streamedText = '';
+        setMessages(prev => [...prev, { role: 'assistant', content: '', streaming: true }]);
+
+        cancelRef.current = callClaude({
+          system: MEMBER_SYSTEM,
+          message: userText,
+          onChunk: (chunk) => {
+            streamedText += chunk;
+            setMessages(prev => {
+              const next = [...prev];
+              next[next.length - 1] = { role: 'assistant', content: streamedText, streaming: true };
+              return next;
+            });
+          },
+          onDone: () => {
+            setMessages(prev => {
+              const next = [...prev];
+              next[next.length - 1] = { role: 'assistant', content: streamedText, streaming: false };
+              return next;
+            });
+            setLoading(false);
+          },
+          onError: () => {
+            setMessages(prev => {
+              const next = [...prev];
+              next[next.length - 1] = {
+                role: 'assistant',
+                content: 'Deploy to cladius-health.orbit.antspace.dev to see live member conversations.',
+                streaming: false,
+              };
+              return next;
+            });
+            setLoading(false);
+          },
+        });
+      }, [input, loading]);
+
+      const handleKey = (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+        e.stopPropagation();
+      };
+
+      useEffect(() => () => cancelRef.current?.(), []);
+
+      return html`
+        <div className="section section--dark">
+          <div className="module-inner">
+            <div className="module-top">
+              <div>
+                <div className="module-number">Module 04</div>
+                <div className="module-title">Member Engagement</div>
+                <div className="module-problem">
+                  Industry average hold time: 23 minutes. Member NPS: 4. "Your call is important to us."
+                  Cladius replaces the call center with an AI advocate who knows your plan, your claims, and your situation.
+                </div>
+              </div>
+            </div>
+
+            <div className="avery-compare">
+              <div className="avery-compare-label">How is this different from Avery (UHG's AI)?</div>
+              <div className="avery-grid">
+                ${[
+                  { dim: 'Memory', avery: 'Resets each session', cladius: 'Full claims + plan context always loaded' },
+                  { dim: 'Claims Access', avery: 'Cannot view claim details', cladius: 'Real-time adjudication status + EOB' },
+                  { dim: 'Prior Auth', avery: 'Directs to call center', cladius: 'Initiates PA and tracks to resolution' },
+                  { dim: 'Cost Clarity', avery: 'Estimate only', cladius: 'Exact member liability in seconds' },
+                  { dim: 'Escalation', avery: 'Default answer', cladius: 'Human handoff <2 hrs when truly needed' },
+                ].map(r => html`
+                  <div key=${r.dim} className="avery-row">
+                    <div className="avery-dim">${r.dim}</div>
+                    <div className="avery-cell avery-cell--bad">${r.avery}</div>
+                    <div className="avery-cell avery-cell--good">${r.cladius}</div>
+                  </div>
+                `)}
+              </div>
+            </div>
+
+            <div className="member-layout">
+              <div className="member-sidebar">
+                <div className="member-card">
+                  <div className="member-card-title">Member</div>
+                  <div className="member-field">
+                    <div className="member-field-label">Name</div>
+                    <div className="member-field-value">Sarah Chen</div>
+                  </div>
+                  <div className="member-field">
+                    <div className="member-field-label">Plan</div>
+                    <div className="member-field-value">Cladius Premier (HSA)</div>
+                  </div>
+                  <div className="member-field">
+                    <div className="member-field-label">Recent Care</div>
+                    <div className="member-field-value">ACL Reconstruction — Dr. Marcus Webb, OSU Wexner</div>
+                  </div>
+                </div>
+                <div className="member-card">
+                  <div className="member-card-title">Benefits Status</div>
+                  <div className="member-field">
+                    <div className="member-field-label">Deductible</div>
+                    <div className="member-field-value">$1,200 / $1,500</div>
+                    <div className="progress-bar-wrap">
+                      <div className="progress-bar-bg">
+                        <div className="progress-bar-fill" style=${{ width: '80%' }}></div>
+                      </div>
+                      <div className="progress-bar-label">80% met</div>
+                    </div>
+                  </div>
+                  <div className="member-field">
+                    <div className="member-field-label">Out-of-Pocket</div>
+                    <div className="member-field-value">$2,100 / $4,500</div>
+                    <div className="progress-bar-wrap">
+                      <div className="progress-bar-bg">
+                        <div className="progress-bar-fill" style=${{ width: '47%', background: 'var(--orange)' }}></div>
+                      </div>
+                      <div className="progress-bar-label">47% met</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="member-card">
+                  <div className="member-card-title">Quick Scenarios</div>
+                  <div className="chat-suggestions" style=${{ flexDirection: 'column', gap: '6px' }}>
+                    ${SUGGESTED_PROMPTS.map(p => html`
+                      <button
+                        key=${p}
+                        className="chat-suggestion"
+                        onClick=${() => send(p)}
+                        disabled=${loading}
+                      >${p}</button>
+                    `)}
+                  </div>
+                </div>
+              </div>
+
+              <div className="chat-container">
+                <div className="chat-header">
+                  <div className="chat-avatar">C</div>
+                  <div>
+                    <div className="chat-name">Cladius AI</div>
+                    <div className="chat-status">● Online — responds instantly</div>
+                  </div>
+                </div>
+                <div className="chat-messages">
+                  ${messages.map((msg, i) => html`
+                    <div
+                      key=${i}
+                      className=${'chat-msg chat-msg--' + msg.role}
+                    >
+                      <div className="chat-msg-avatar">
+                        ${msg.role === 'assistant' ? 'C' : 'SC'}
+                      </div>
+                      <div className="chat-bubble">
+                        ${msg.content}${msg.streaming ? html`<span className="output-cursor"></span>` : ''}
+                      </div>
+                    </div>
+                  `)}
+                  <div ref=${messagesEndRef}></div>
+                </div>
+                <div className="chat-input-row">
+                  <input
+                    className="chat-input"
+                    placeholder="Ask about your benefits, claims, or coverage…"
+                    value=${input}
+                    onInput=${e => setInput(e.target.value)}
+                    onKeyDown=${handleKey}
+                    disabled=${loading}
+                  />
+                  <button className="chat-send" onClick=${() => send()} disabled=${loading || !input.trim()}>
+                    →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <${StatBar} stats=${[
+              { label: 'Hold Time', before: '23 min avg', after: '0 seconds' },
+              { label: 'Member NPS', before: '4', after: '72' },
+              { label: 'First-Contact Resolution', before: '67%', after: '94%' },
+            ]} />
+          </div>
+        </div>
+      `;
+    }
+
+    // ── SECTION 5: CLAIMS ──
+    const CLAIMS_SYSTEM = `You are the Cladius claims adjudication AI. Adjudicate health insurance claims in real-time with complete transparency. You have full access to the member's plan details, network status, medical coding databases, and fee schedules.
+
+Format your response EXACTLY as follows (use these exact section headers):
+
+CLAIM ANALYSIS
+[2-3 sentences analyzing the procedure appropriateness, medical necessity, and coding accuracy]
+
+COVERAGE VERIFICATION
+[Member eligibility confirmed, network status, deductible/OOP remaining]
+
+FEE SCHEDULE
+Billed: $X | Allowed (contracted rate): $X | Plan pays (80%): $X | Member responsibility: $X
+Deductible applied: $X | Post-deductible coinsurance: $X
+
+ADJUDICATION DECISION
+STATUS: APPROVED ✓
+Reason: [clear plain-language explanation]
+
+PAYMENT
+Amount to provider: $X
+Processing initiated: immediately
+ETA to provider account: 2 business days
+
+PROCESSING TIME: [X] seconds
+CONFIDENCE: 99.2%`;
+
+    const CLAIMS_MESSAGE = `Adjudicate this claim:
+
+Claim #: CLM-2026-8847291
+Date of Service: June 15, 2026
+Member: Sarah Chen | ID: NC-847291 | Plan: Cladius Premier HSA
+Deductible remaining: $300 (individual) | OOP remaining: $2,400
+
+Procedure: CPT 29881 — Knee arthroscopy with meniscectomy (medial, lateral, or both), including shaving
+Diagnosis: ICD-10 M23.200 — Derangement of unspecified lateral meniscus due to old tear, right knee
+Modifier: RT (right side)
+Provider: Dr. Marcus Webb, MD | Ohio State Univ. Wexner Medical Center | NPI: 1234567890
+Network: Tier 1 In-Network ✓
+Billed Amount: $6,400.00
+OSU Contracted Rate (Cladius fee schedule): $3,182.00`;
+
+    function ClaimsSection({ onNext }) {
+      const [output, setOutput] = useState('');
+      const [loading, setLoading] = useState(false);
+      const [done, setDone] = useState(false);
+      const cancelRef = useRef(null);
+
+      const adjudicate = () => {
+        if (loading) return;
+        setOutput('');
+        setDone(false);
+        setLoading(true);
+        cancelRef.current = callClaude({
+          system: CLAIMS_SYSTEM,
+          message: CLAIMS_MESSAGE,
+          onChunk: (chunk) => setOutput(prev => prev + chunk),
+          onDone: () => { setLoading(false); setDone(true); },
+          onError: () => {
+            setOutput('⚠ Live adjudication requires deployment to cladius-health.orbit.antspace.dev.');
+            setLoading(false);
+          },
+        });
+      };
+
+      useEffect(() => () => cancelRef.current?.(), []);
+
+      return html`
+        <div className="section section--light">
+          <div className="module-inner">
+            <div className="module-top">
+              <div>
+                <div className="module-number">Module 05</div>
+                <div className="module-title">Claims Adjudication</div>
+                <div className="module-problem">
+                  Industry average: 21 days to process a claim. $400 in administrative cost per claim.
+                  16% denial rate — often overturned on appeal, costing everyone time and money.
+                  Cladius adjudicates in real-time, with full reasoning transparency.
+                </div>
+              </div>
+              <div style=${{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }}>
+                <button className="btn-secondary" onClick=${adjudicate} disabled=${loading}>
+                  ${loading ? 'Adjudicating…' : done ? 'Re-adjudicate ↺' : 'Adjudicate Claim →'}
+                </button>
+                ${done && html`
+                  <div className="claims-pipeline-cta" onClick=${onNext}>
+                    See full agent pipeline →
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <div className="claims-layout">
+              <div className="demo-panel">
+                <div className="demo-panel-label">Claim Submission</div>
+                ${[
+                  ['Claim #', 'CLM-2026-8847291'],
+                  ['Member', 'Sarah Chen (NC-847291)'],
+                  ['Plan', 'Cladius Premier HSA'],
+                  ['Date of Service', 'June 15, 2026'],
+                  ['Procedure', html`CPT 29881${html`<br/>`}Knee arthroscopy w/ meniscectomy`],
+                  ['Diagnosis', 'ICD-10 M23.200 — Lateral meniscus tear, right knee'],
+                  ['Provider', 'Dr. Marcus Webb, MD'],
+                  ['Facility', 'OSU Wexner Medical Center'],
+                  ['Network Status', html`<span className="badge badge--green">✓ Tier 1 In-Network</span>`],
+                  ['Billed Amount', '$6,400.00'],
+                  ['Deductible Remaining', '$300.00'],
+                ].map(([k, v]) => html`
+                  <div key=${k} className="claim-field">
+                    <div className="claim-field-label">${k}</div>
+                    <div className="claim-field-value">${v}</div>
+                  </div>
+                `)}
+              </div>
+
+              <div className="demo-panel">
+                <div className="demo-panel-label">AI Adjudication — Live Output</div>
+                ${loading && html`<${Processing} />`}
+                <div className="output-area">
+                  ${output
+                    ? html`${output}${loading ? html`<span className="output-cursor"></span>` : ''}`
+                    : html`<div className="output-placeholder">Click "Adjudicate Claim" to see real-time claims decision with full reasoning…</div>`
+                  }
+                </div>
+              </div>
+            </div>
+
+            <${StatBar} stats=${[
+              { label: 'Processing Time', before: '21 days avg', after: '90 seconds' },
+              { label: 'Admin Cost / Claim', before: '$400', after: '$3.80' },
+              { label: 'Denial Rate', before: '16%', after: '3.1%' },
+            ]} />
+          </div>
+        </div>
+      `;
+    }
+
+    // ── SECTION 6: DISTRIBUTION ──
+    const DIST_PHASES = [
+      {
+        key: 'now',
+        label: 'Phase 1 — Today',
+        title: 'Broker-Augmented AI',
+        desc: 'Brokers remain the primary distribution channel. Cladius equips them with AI tools: real-time quote generation, instant plan comparisons, AI-drafted employer proposals. Brokers close faster. Employers choose better.',
+        metrics: [
+          { label: 'Distribution cost', value: '5.8%', highlight: false },
+          { label: 'Enrollment cycle', value: '90 days', highlight: false },
+          { label: 'Broker relationship', value: 'Preserved ✓', highlight: true },
+        ],
+        delay: 0,
+      },
+      {
+        key: 'near',
+        label: 'Phase 2 — 18 Months',
+        title: 'AI Co-Pilot Enrollment',
+        desc: 'AI handles routine enrollment end-to-end. Brokers focus exclusively on strategy and complex accounts. Employers can self-enroll digitally. Volume increases; broker compensation per hour rises dramatically.',
+        metrics: [
+          { label: 'Distribution cost', value: '2.9%', highlight: true },
+          { label: 'Enrollment cycle', value: '14 days', highlight: true },
+          { label: 'Self-service eligible', value: '61% of accounts', highlight: false },
+        ],
+        delay: 350,
+      },
+      {
+        key: 'future',
+        label: 'Phase 3 — 3+ Years',
+        title: 'Agentic Distribution',
+        desc: '"I would disintermediate brokers second." Autonomous AI agents manage the full enrollment journey for digitally-native employers. Brokers focus on complex accounts and relationships where human trust is irreplaceable.',
+        metrics: [
+          { label: 'Distribution cost', value: '1.4%', highlight: true },
+          { label: 'Enrollment cycle', value: '3 days', highlight: true },
+          { label: 'Employer NPS', value: '−12 → 58', highlight: true },
+        ],
+        delay: 700,
+      },
+    ];
+
+    function DistributionSection() {
+      const [revealed, setRevealed] = useState(false);
+
+      return html`
+        <div className="section section--dark">
+          <div className="module-inner">
+            <div className="module-top">
+              <div>
+                <div className="module-number">Module 06</div>
+                <div className="module-title">Distribution</div>
+                <div className="module-problem">
+                  6.2% broker commission. 9-month enrollment cycles. 31% of employers passively auto-renew without reviewing options.
+                  The path to agentic distribution runs through broker augmentation — not disintermediation.
+                </div>
+              </div>
+              <button className="btn-secondary" onClick=${() => setRevealed(true)} disabled=${revealed}>
+                ${revealed ? 'Roadmap Revealed ✓' : 'Show Distribution Roadmap →'}
+              </button>
+            </div>
+
+            <div className="dist-layout">
+              <div className="dist-waterfall">
+                <div className="dist-waterfall-title">Distribution Cost</div>
+                ${[
+                  { label: 'Traditional carrier', pct: '6.2%', width: 100,  color: '#e05252', delay: 0   },
+                  { label: 'Phase 1 — Today',     pct: '5.8%', width: 93.5, color: '#d97757', delay: 200 },
+                  { label: 'Phase 2 — 18 mo',     pct: '2.9%', width: 46.8, color: '#d4b84a', delay: 500 },
+                  { label: 'Phase 3 — 3+ yr',     pct: '1.4%', width: 22.6, color: '#1db87e', delay: 800 },
+                ].map(b => html`
+                  <div key=${b.label} className="dist-bar-row">
+                    <div className="dist-bar-label">${b.label}</div>
+                    <div className="dist-bar-track">
+                      <div className="dist-bar-fill" style=${{
+                        width: revealed ? b.width + '%' : '0%',
+                        background: b.color,
+                        transitionDelay: revealed ? b.delay + 'ms' : '0ms',
+                      }}></div>
+                    </div>
+                    <div className="dist-bar-pct" style=${{ color: b.color }}>${b.pct}</div>
+                  </div>
+                `)}
+              </div>
+
+              <div className="dist-phases">
+                ${DIST_PHASES.map(phase => html`
+                  <div
+                    key=${phase.key}
+                    className=${'dist-phase dist-phase--' + phase.key + (revealed ? ' revealed' : '')}
+                    style=${{ transitionDelay: revealed ? phase.delay + 'ms' : '0ms' }}
+                  >
+                    <div className="dist-phase-label">${phase.label}</div>
+                    <div className="dist-phase-title">${phase.title}</div>
+                    <div className="dist-phase-desc">${phase.desc}</div>
+                    <div className="dist-phase-metrics">
+                      ${phase.metrics.map(m => html`
+                        <div key=${m.label} className="dist-metric">
+                          <span className="dist-metric-label">${m.label}</span>
+                          <span className=${'dist-metric-value' + (m.highlight ? ' dist-metric-value--highlight' : '')}>${m.value}</span>
+                        </div>
+                      `)}
+                    </div>
+                  </div>
+                `)}
+              </div>
+            </div>
+
+            <${StatBar} stats=${[
+              { label: 'Distribution Cost', before: '6.2%', after: '1.4%' },
+              { label: 'Enrollment Cycle', before: '90 days', after: '3 days' },
+              { label: 'Employer NPS', before: '−12', after: '58' },
+            ]} />
+          </div>
+        </div>
+      `;
+    }
+
+    // ── SECTION 7: SUMMARY ──
+    function SummarySection() {
+      return html`
+        <div className="section section--dark">
+          <div className="summary-inner">
+            <div className="summary-label">The Cladius Thesis</div>
+            <div className="summary-headline">
+              An AI-native health plan isn't a future concept.
+              It's a design choice.
+            </div>
+            <div className="summary-sub">
+              Every layer of a health plan — actuarial, products, network, member experience, claims, distribution —
+              can be rebuilt with intelligence at its core. The result is a plan that costs less, works better,
+              and earns the loyalty of members and employers alike.
+            </div>
+
+            <div className="summary-stats">
+              ${[
+                { number: '90 sec', label: 'Claims adjudication' },
+                { number: '72 NPS', label: 'Member satisfaction' },
+                { number: '−61%', label: 'Admin cost reduction' },
+                { number: '$38M+', label: 'Network leakage saved' },
+              ].map(s => html`
+                <div key=${s.label} className="summary-stat">
+                  <div className="summary-stat-number">${s.number}</div>
+                  <div className="summary-stat-label">${s.label}</div>
+                </div>
+              `)}
+            </div>
+
+            <div className="summary-footer">
+              <span>Cladius Health Insurance Plan</span>
+              <div className="summary-footer-divider"></div>
+              <span>Powered by <span className="summary-anthropic">Anthropic</span></span>
+              <div className="summary-footer-divider"></div>
+              <span>Built for ${EMPLOYER.name}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ── SECTION: OPERATIONS FEED ──
+    const FEED_AGENTS = [
+      {
+        id: 'intake',
+        name: 'Intake & Eligibility Agent',
+        emoji: '🔔',
+        bg: 'rgba(29,184,126,0.15)',
+        startAt: 0,
+        workFor: 700,
+        output: 'Claim CLM-2026-8847291 received. Member NC-847291 verified: Sarah Chen, Active ✓. Plan: Cladius Premier HSA, effective Jan 1 2026. Coverage period valid. Routing to clinical review.',
+      },
+      {
+        id: 'coding',
+        name: 'Clinical Coding Agent',
+        emoji: '🩺',
+        bg: 'rgba(106,155,204,0.2)',
+        startAt: 800,
+        workFor: 1500,
+        output: 'CPT 29881 validated against ICD-10 M23.200 (lateral meniscus tear, right knee, old injury). Medical necessity established — MRI 2026-05-12 confirms derangement. Procedure aligns with AAOS clinical guidelines. No prior authorization required for Tier 1 orthopedic at in-network facility. Coding: ✓ Accurate.',
+      },
+      {
+        id: 'network',
+        name: 'Network & Repricing Agent',
+        emoji: '🏥',
+        bg: 'rgba(13,168,168,0.15)',
+        startAt: 2500,
+        workFor: 900,
+        output: 'Provider verified: Dr. Marcus Webb MD (NPI 1234567890) — Tier 1 In-Network ✓. Facility: OSU Wexner Medical Center — Tier 1 In-Network ✓. Fee schedule: CPT 29881 contracted rate $3,182.00. Billed $6,400.00. Contractual adjustment: −$3,218.00 (50.3%). Allowed: $3,182.00.',
+      },
+      {
+        id: 'benefits',
+        name: 'Benefits Calculator Agent',
+        emoji: '📊',
+        bg: 'rgba(217,119,87,0.15)',
+        startAt: 3600,
+        workFor: 1000,
+        output: 'Accumulator check: Individual deductible $1,200/$1,500 YTD. Applying $300.00 to deductible → now fully met ($1,500/$1,500). Post-deductible amount: $2,882.00. Coinsurance 80/20: plan pays $2,305.60, member coinsurance $576.40. Updated OOP: $2,400.00/$4,500.00.',
+      },
+      {
+        id: 'adjudication',
+        name: 'Adjudication Agent',
+        emoji: '⚖️',
+        bg: 'rgba(167,139,250,0.15)',
+        startAt: 4800,
+        live: true,
+        system: `You are the Cladius adjudication agent. Issue a concise, confident adjudication decision. Format exactly:
+
+DECISION: APPROVED ✓
+REASON: [1-2 sentences — clinical and coverage rationale]
+MEMBER NOTE: [One sentence about what Sarah owes and what happens next]
+
+Under 70 words total. Be specific, authoritative, and reassuring.`,
+        message: 'Adjudicate: CPT 29881 knee arthroscopy/meniscectomy, ICD-10 M23.200, Dr. Marcus Webb at OSU Wexner (Tier 1 in-network, contracted rate $3,182). Medical necessity confirmed by clinical coding agent. Member Sarah Chen on Cladius Premier HSA. Deductible now fully met. Plan pays 80% of $2,882.00 post-deductible ($2,305.60). Member coinsurance: $576.40.',
+      },
+      {
+        id: 'payment',
+        name: 'Payment Agent',
+        emoji: '💳',
+        bg: 'rgba(29,184,126,0.15)',
+        afterAdjudication: true,
+        startOffset: 600,
+        workFor: 500,
+        output: 'Payment instruction issued: $2,305.60 → OSU Wexner Medical Center. ACH routing 041000124. Reference: PAY-2026-8847291. Settlement ETA: 2 business days. Remittance advice transmitted to provider billing.',
+      },
+      {
+        id: 'comms',
+        name: 'Member Communication Agent',
+        emoji: '📨',
+        bg: 'rgba(106,155,204,0.2)',
+        afterAdjudication: true,
+        startOffset: 1200,
+        workFor: 400,
+        output: 'EOB sent → sarah.chen@novacrest.com. Summary: Billed $6,400 | Allowed $3,182 | Plan paid $2,305.60 | Member owes $576.40. Push notification sent to Cladius app. Satisfaction survey scheduled Day 3.',
+      },
+      {
+        id: 'compliance',
+        name: 'Compliance & Audit Agent',
+        emoji: '🔍',
+        bg: 'rgba(255,213,79,0.12)',
+        afterAdjudication: true,
+        startOffset: 1800,
+        workFor: 500,
+        output: 'Audit log: no fraud indicators. First claim this provider/member pair in 12 months. Billing pattern: normal. Claim written to immutable audit trail. ERISA reporting: not required. CMS flags: none. Claim closed ✓',
+      },
+    ];
+
+    const ADJUDICATION_SYSTEM = `You are the Cladius adjudication agent. Issue a concise, confident adjudication decision. Format exactly:
+
+DECISION: APPROVED ✓
+REASON: [1-2 sentences — clinical and coverage rationale]
+MEMBER NOTE: [One sentence about what Sarah owes and what happens next]
+
+Under 70 words total. Be specific, authoritative, and reassuring.`;
+
+    const ADJUDICATION_MESSAGE = 'Adjudicate: CPT 29881 knee arthroscopy/meniscectomy, ICD-10 M23.200, Dr. Marcus Webb at OSU Wexner (Tier 1 in-network, contracted rate $3,182). Medical necessity confirmed. Member Sarah Chen on Cladius Premier HSA. Deductible now fully met. Plan pays 80% of $2,882.00 post-deductible ($2,305.60). Member coinsurance: $576.40.';
+
+    const ARCH_NODES_PRE = [
+      { id: 'intake',       emoji: '🔔', name: 'Intake',      type: 'agent', label: 'Eligibility check' },
+      { id: 'coding',       emoji: '🩺', name: 'Coding',      type: 'skill', label: 'CPT / ICD validation' },
+      { id: 'network',      emoji: '🏥', name: 'Network',     type: 'mcp',   label: 'Provider + repricing' },
+      { id: 'benefits',     emoji: '📊', name: 'Benefits',    type: 'mcp',   label: 'Deductible / OOP calc' },
+      { id: 'adjudication', emoji: '⚖️', name: 'Adjudication',type: 'agent', label: '⚡ Live Claude' },
+    ];
+    const ARCH_NODES_POST = [
+      { id: 'payment',    emoji: '💳', name: 'Payment',      type: 'skill', label: 'EFT initiation' },
+      { id: 'comms',      emoji: '📨', name: 'Member Comms', type: 'agent', label: 'EOB + notification' },
+      { id: 'compliance', emoji: '🔍', name: 'Compliance',   type: 'mcp',   label: 'Audit trail' },
+    ];
+
+    function ArchNode({ node, working, done }) {
+      const isWorking = working.has(node.id);
+      const isDone = done.has(node.id);
+      return html`
+        <div className=${'arch-node' + (isWorking ? ' working' : isDone ? ' completed' : '')}>
+          <div className="arch-node-emoji">${node.emoji}</div>
+          <div className="arch-node-name">${node.name}</div>
+          <div className="arch-node-badge">
+            <span className=${'arch-badge arch-badge--' + node.type}>${node.type.toUpperCase()}</span>
+          </div>
+          <div className="arch-node-label">${node.label}</div>
+        </div>
+      `;
+    }
+
+    function OperationsFeedSection() {
+      const [phase, setPhase] = useState('idle'); // idle | running | done
+      const [visible, setVisible] = useState(new Set());
+      const [working, setWorking] = useState(new Set());
+      const [done, setDone] = useState(new Set());
+      const [outputs, setOutputs] = useState({});
+      const [durations, setDurations] = useState({});
+      const [elapsed, setElapsed] = useState(0);
+      const [showResult, setShowResult] = useState(false);
+      const timersRef = useRef([]);
+      const cancelClaudeRef = useRef(null);
+      const startTimeRef = useRef(null);
+      const timerIntervalRef = useRef(null);
+      const feedRef = useRef(null);
+      const adjDoneTimeRef = useRef(null);
+
+      useEffect(() => () => {
+        timersRef.current.forEach(clearTimeout);
+        clearInterval(timerIntervalRef.current);
+        cancelClaudeRef.current?.();
+      }, []);
+
+      const scheduleAgent = useCallback((id, delay, workFor) => {
+        const t1 = setTimeout(() => {
+          setVisible(s => new Set([...s, id]));
+          setWorking(s => new Set([...s, id]));
+          const agentStart = performance.now();
+
+          const t2 = setTimeout(() => {
+            setWorking(s => { const n = new Set(s); n.delete(id); return n; });
+            setDone(s => new Set([...s, id]));
+            setDurations(prev => ({ ...prev, [id]: ((performance.now() - agentStart) / 1000).toFixed(1) }));
+          }, workFor);
+          timersRef.current.push(t2);
+        }, delay);
+        timersRef.current.push(t1);
+      }, []);
+
+      const run = useCallback(() => {
+        if (phase !== 'idle') return;
+        setPhase('running');
+        startTimeRef.current = performance.now();
+
+        timerIntervalRef.current = setInterval(() => {
+          setElapsed(((performance.now() - startTimeRef.current) / 1000));
+        }, 80);
+
+        // Pre-adjudication agents
+        FEED_AGENTS.filter(a => !a.afterAdjudication && !a.live).forEach(a => {
+          scheduleAgent(a.id, a.startAt, a.workFor);
+          const t = setTimeout(() => {
+            setOutputs(prev => ({ ...prev, [a.id]: a.output }));
+          }, a.startAt + a.workFor);
+          timersRef.current.push(t);
+        });
+
+        // Adjudication (live Claude)
+        const adj = FEED_AGENTS.find(a => a.live);
+        const t = setTimeout(() => {
+          const adjStart = performance.now();
+          setVisible(s => new Set([...s, adj.id]));
+          setWorking(s => new Set([...s, adj.id]));
+
+          cancelClaudeRef.current = callClaude({
+            system: ADJUDICATION_SYSTEM,
+            message: ADJUDICATION_MESSAGE,
+            onChunk: (chunk) => {
+              setOutputs(prev => ({ ...prev, [adj.id]: (prev[adj.id] || '') + chunk }));
+              feedRef.current?.scrollTo({ top: feedRef.current.scrollHeight, behavior: 'smooth' });
+            },
+            onDone: () => {
+              const dur = ((performance.now() - adjStart) / 1000).toFixed(1);
+              setWorking(s => { const n = new Set(s); n.delete(adj.id); return n; });
+              setDone(s => new Set([...s, adj.id]));
+              setDurations(prev => ({ ...prev, [adj.id]: dur }));
+              adjDoneTimeRef.current = performance.now();
+
+              // Chain post-adjudication agents
+              FEED_AGENTS.filter(a => a.afterAdjudication).forEach(a => {
+                const postT1 = setTimeout(() => {
+                  const agentStart = performance.now();
+                  setVisible(s => new Set([...s, a.id]));
+                  setWorking(s => new Set([...s, a.id]));
+                  const postT2 = setTimeout(() => {
+                    setOutputs(prev => ({ ...prev, [a.id]: a.output }));
+                    setWorking(s => { const n = new Set(s); n.delete(a.id); return n; });
+                    setDone(s => new Set([...s, a.id]));
+                    setDurations(prev => ({ ...prev, [a.id]: ((performance.now() - agentStart) / 1000).toFixed(1) }));
+                    if (a.id === 'compliance') {
+                      clearInterval(timerIntervalRef.current);
+                      setPhase('done');
+                      setTimeout(() => setShowResult(true), 400);
+                    }
+                  }, a.workFor);
+                  timersRef.current.push(postT2);
+                }, a.startOffset);
+                timersRef.current.push(postT1);
+              });
+            },
+            onError: () => {
+              const fallback = 'DECISION: APPROVED ✓\nREASON: Procedure medically necessary and correctly coded; provider in-network at contracted rate. Coverage criteria met under Cladius Premier HSA.\nMEMBER NOTE: Sarah owes $576.40 in coinsurance; EOB and payment confirmation will arrive shortly.\n\n[Deploy to cladius-health.orbit.antspace.dev for live AI adjudication]';
+              setOutputs(prev => ({ ...prev, [adj.id]: fallback }));
+              setWorking(s => { const n = new Set(s); n.delete(adj.id); return n; });
+              setDone(s => new Set([...s, adj.id]));
+              setDurations(prev => ({ ...prev, [adj.id]: '—' }));
+              adjDoneTimeRef.current = performance.now();
+
+              FEED_AGENTS.filter(a => a.afterAdjudication).forEach(a => {
+                const postT1 = setTimeout(() => {
+                  const agentStart = performance.now();
+                  setVisible(s => new Set([...s, a.id]));
+                  setWorking(s => new Set([...s, a.id]));
+                  const postT2 = setTimeout(() => {
+                    setOutputs(prev => ({ ...prev, [a.id]: a.output }));
+                    setWorking(s => { const n = new Set(s); n.delete(a.id); return n; });
+                    setDone(s => new Set([...s, a.id]));
+                    setDurations(prev => ({ ...prev, [a.id]: ((performance.now() - agentStart) / 1000).toFixed(1) }));
+                    if (a.id === 'compliance') {
+                      clearInterval(timerIntervalRef.current);
+                      setPhase('done');
+                      setTimeout(() => setShowResult(true), 400);
+                    }
+                  }, a.workFor);
+                  timersRef.current.push(postT2);
+                }, a.startOffset);
+                timersRef.current.push(postT1);
+              });
+            },
+          });
+        }, adj.startAt);
+        timersRef.current.push(t);
+      }, [phase, scheduleAgent]);
+
+      const elapsedDisplay = elapsed < 10
+        ? elapsed.toFixed(1) + 's'
+        : elapsed.toFixed(0) + 's';
+
+      return html`
+        <div className="section section--dark">
+          <div className="ops-inner">
+            <div className="ops-top">
+              <div>
+                <div className="module-number">The System</div>
+                <div className="module-title">A Claim, Start to Finish</div>
+                <div className="module-problem">
+                  Sarah Chen files a claim for her ACL surgery. Watch every agent fire — intake, clinical review,
+                  network, benefits, adjudication, payment, communication, compliance. All visible. All simultaneous.
+                </div>
+              </div>
+              <div style=${{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '12px' }}>
+                <button className="btn-secondary" onClick=${run} disabled=${phase !== 'idle'}>
+                  ${phase === 'idle' ? 'Sarah submits her claim →' : phase === 'running' ? 'Processing…' : 'Complete ✓'}
+                </button>
+                ${phase !== 'idle' && html`
+                  <div className="ops-timer">
+                    <div>
+                      <div className="ops-elapsed">${elapsedDisplay}</div>
+                      <div className="ops-elapsed-label">Cladius</div>
+                    </div>
+                    <div className="ops-vs">
+                      <strong>21 days</strong>
+                      Traditional carrier
+                    </div>
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <div className="arch-diagram">
+              <div className="arch-title">Claims Pipeline Architecture</div>
+              <div className="arch-legend">
+                <span className="arch-badge arch-badge--mcp">MCP</span> Data connector
+                <span className="arch-badge arch-badge--skill">SKILL</span> Deterministic logic
+                <span className="arch-badge arch-badge--agent">AGENT</span> AI reasoning
+              </div>
+              <div className="arch-flow">
+                <div className="arch-row">
+                  ${ARCH_NODES_PRE.map((node, i) => html`
+                    <${ArchNode} key=${node.id} node=${node} working=${working} done=${done} />
+                    ${i < ARCH_NODES_PRE.length - 1 && html`<div className=${'arch-arrow' + (done.has(node.id) ? ' lit' : '')}>→</div>`}
+                  `)}
+                </div>
+                <div className="arch-post-row">
+                  <div className="arch-post-intro">After approval:</div>
+                  ${ARCH_NODES_POST.map((node, i) => html`
+                    <${ArchNode} key=${node.id} node=${node} working=${working} done=${done} />
+                    ${i < ARCH_NODES_POST.length - 1 && html`<div className="arch-arrow">·</div>`}
+                  `)}
+                </div>
+              </div>
+            </div>
+
+            <div className="ops-feed" ref=${feedRef}>
+              ${FEED_AGENTS.map(agent => html`
+                <div
+                  key=${agent.id}
+                  className=${'agent-entry' + (visible.has(agent.id) ? ' visible' : '')}
+                >
+                  <div className="agent-avatar" style=${{ background: agent.bg }}>
+                    ${agent.emoji}
+                  </div>
+                  <div className="agent-body">
+                    <div className="agent-header">
+                      <div className="agent-name">${agent.name}</div>
+                      ${working.has(agent.id) && html`
+                        <div className="agent-status agent-status--working">
+                          <div className="agent-status-dot"></div>
+                          Processing
+                        </div>
+                      `}
+                      ${done.has(agent.id) && html`
+                        <div className="agent-status agent-status--done">
+                          <div className="agent-status-dot"></div>
+                          Complete
+                        </div>
+                      `}
+                    </div>
+                    ${outputs[agent.id] && html`
+                      <div className="agent-output">${outputs[agent.id]}${working.has(agent.id) && agent.live ? html`<span className="output-cursor"></span>` : ''}</div>
+                    `}
+                    ${done.has(agent.id) && durations[agent.id] && html`
+                      <div className="agent-meta">
+                        <span className="agent-duration">${durations[agent.id]}s</span>
+                      </div>
+                    `}
+                  </div>
+                </div>
+              `)}
+            </div>
+
+            ${showResult && html`
+              <div className=${'ops-result' + (showResult ? ' visible' : '')}>
+                <div className="ops-result-left">
+                  <div className="ops-result-icon">✓</div>
+                  <div>
+                    <div className="ops-result-label">Claim Approved & Paid</div>
+                    <div className="ops-result-sub">CLM-2026-8847291 · ${elapsedDisplay} end-to-end · Payment ETA 2 business days</div>
+                  </div>
+                </div>
+                <div className="ops-result-amounts">
+                  <div className="ops-result-amount">
+                    <div className="ops-result-amount-label">Billed</div>
+                    <div className="ops-result-amount-value">$6,400</div>
+                  </div>
+                  <div className="ops-result-amount">
+                    <div className="ops-result-amount-label">Allowed</div>
+                    <div className="ops-result-amount-value">$3,182</div>
+                  </div>
+                  <div className="ops-result-amount">
+                    <div className="ops-result-amount-label">Plan Pays</div>
+                    <div className="ops-result-amount-value" style=${{ color: 'var(--green)' }}>$2,305.60</div>
+                  </div>
+                  <div className="ops-result-amount">
+                    <div className="ops-result-amount-label">Sarah Owes</div>
+                    <div className="ops-result-amount-value">$576.40</div>
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // ── APP ──
+    const SECTIONS = [
+      { id: 'hero',         component: HeroSection,             label: '◉',  name: 'Overview' },
+      { id: 'actuarial',    component: ActuarialSection,        label: '01', name: 'Actuarial' },
+      { id: 'products',     component: ProductDesignSection,    label: '02', name: 'Products' },
+      { id: 'network',      component: NetworkSection,          label: '03', name: 'Network' },
+      { id: 'member',       component: MemberEngagementSection, label: '04', name: 'Members' },
+      { id: 'claims',       component: ClaimsSection,           label: '05', name: 'Claims' },
+      { id: 'ops-feed',     component: OperationsFeedSection,   label: '↯',  name: 'Live Ops' },
+      { id: 'distribution', component: DistributionSection,     label: '06', name: 'Distribution' },
+      { id: 'summary',      component: SummarySection,          label: '★',  name: 'Summary' },
+    ];
+
+    function App() {
+      const [idx, setIdx] = useState(0);
+
+      const advance = useCallback((dir) => {
+        setIdx(i => Math.max(0, Math.min(SECTIONS.length - 1, i + dir)));
+      }, []);
+
+      useEffect(() => {
+        const handler = (e) => {
+          // Don't hijack navigation when typing in inputs
+          if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+          if (e.key === 'ArrowRight' || e.key === 'n') advance(1);
+          if (e.key === 'ArrowLeft' || e.key === 'p') advance(-1);
+        };
+        window.addEventListener('keydown', handler);
+        return () => window.removeEventListener('keydown', handler);
+      }, [advance]);
+
+      const Section = SECTIONS[idx].component;
+
+      return html`
+        <div style=${{ height: '100vh', position: 'relative' }}>
+          <${Section} key=${idx} onNext=${() => advance(1)} onPrev=${() => advance(-1)} />
+
+          <nav className="side-nav">
+            <button
+              className="side-nav-arrow"
+              onClick=${() => advance(-1)}
+              disabled=${idx === 0}
+              title="Previous"
+            >▲</button>
+
+            ${SECTIONS.map((s, i) => html`
+              <button
+                key=${s.id}
+                className=${'side-nav-item' + (i === idx ? ' active' : '')}
+                onClick=${() => setIdx(i)}
+                data-label=${s.name}
+                title=${s.name}
+              >${s.label}</button>
+            `)}
+
+            <button
+              className="side-nav-arrow"
+              onClick=${() => advance(1)}
+              disabled=${idx === SECTIONS.length - 1}
+              title="Next"
+            >▼</button>
+          </nav>
+
+          ${idx < SECTIONS.length - 1 && html`
+            <button className="next-pill" onClick=${() => advance(1)}>
+              Next  ▼
+            </button>
+          `}
+
+          <div className="keyboard-hint">
+            <span className="kbd">←</span>
+            <span className="kbd">→</span>
+            <span>navigate</span>
+          </div>
+        </div>
+      `;
+    }
+
+    createRoot(document.getElementById('root')).render(html`<${App} />`);
+  </script>
+</body>
+</html>
